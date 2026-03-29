@@ -30,22 +30,32 @@ const Navbar = () => {
         <ul
           className={`hidden lg:flex space-x-10 font-mulish text-primary-dark`}
         >
-          <li className="text-lg cursor-pointer">
+          <li className="text-lg cursor-pointer hover:text-primary-color">
             <Link className="" href="/">
               Home
             </Link>
           </li>
-          <li className="text-lg cursor-pointer">
+          <li className="text-lg cursor-pointer hover:text-primary-color">
             <Link className="" href="/about-us">
               About
             </Link>
           </li>
-          <li className="text-lg cursor-pointer">
+          <li className="text-lg cursor-pointer hover:text-primary-color">
             <Link className="" href="/educators-dialogue">
               Educators Dialogue
             </Link>
           </li>
-          <li className="text-lg cursor-pointer">
+          <li className="text-lg cursor-pointer hover:text-primary-color">
+            <Link
+              className=""
+              href="https://selar.com/99317p6w37"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Shop
+            </Link>
+          </li>
+          <li className="text-lg cursor-pointer hover:text-primary-color">
             <Link className="" href="/contact-us">
               Contact
             </Link>
@@ -89,6 +99,19 @@ const Navbar = () => {
           >
             <Link className="" href="/educators-dialogue">
               Educators Dialogue
+            </Link>
+          </li>
+          <li
+            onClick={() => setShowDropdown(!showDropdown)}
+            className="text-lg cursor-pointer"
+          >
+            <Link
+              className=""
+              href="https://selar.com/99317p6w37"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Shop
             </Link>
           </li>
           <li
