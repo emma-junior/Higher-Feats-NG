@@ -18,10 +18,10 @@ const Navbar = () => {
       } justify-center items-center text-center bg-[#ecf0f1] z-9999 transition-all duration-300 ease-in-out`}
     >
       <div className="flex justify-between items-center w-[85%]">
-        <div className="w-28 h-auto">
+        <div className="w-28 md:w-32 h-auto">
           <Link className="" href="/">
             <img
-              src="/assets/new-logo-black.png"
+              src="/assets/updated-logo-black.png"
               alt="Picture of the author"
               className="w-full h-full"
             />

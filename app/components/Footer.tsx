@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const Footer = () => {
   return (
@@ -6,14 +7,15 @@ const Footer = () => {
       <div className="w-[85%]">
         <div className="lg:flex justify-between">
           <div className="w-full md:w-[60%] lg:w-[30%] mx-auto lg:mx-0">
-            <div className="w-48 h-auto mx-auto">
+            <div className="w-48 mx-auto">
               <img
-                src="/assets/new-logo.png"
-                alt="Picture of the author"
-                className="w-full h-full"
+                src="/assets/updated-logo-white.png"
+                alt="Logo"
+                className="block w-full h-auto"
               />
             </div>
-            <p className="text-center font-mulish text-base">
+
+            <p className="text-center font-mulish text-base mt-10">
               Our mission is to empower students, teachers, and educational
               institutions with the tools, resources, and support they need to
               succeed.
