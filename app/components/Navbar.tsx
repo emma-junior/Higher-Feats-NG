@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { IoIosMenu } from "react-icons/io";
 import { LiaTimesSolid } from "react-icons/lia";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
   const [showDropdown, setShowDropdown] = useState<boolean>(false);
+  const pathname = usePathname();
 
   return (
     <header
@@ -30,17 +32,29 @@ const Navbar = () => {
         <ul
           className={`hidden lg:flex space-x-10 font-mulish text-primary-dark`}
         >
-          <li className="text-lg cursor-pointer hover:text-primary-color">
-            <Link className="" href="/">
-              Home
-            </Link>
+          <li
+            className={`text-lg cursor-pointer hover:text-primary-color ${
+              pathname === "/" ? "text-primary-color font-semibold" : ""
+            }`}
+          >
+            <Link href="/">Home</Link>
           </li>
-          <li className="text-lg cursor-pointer hover:text-primary-color">
+          <li
+            className={`text-lg cursor-pointer hover:text-primary-color ${
+              pathname === "/about-us" ? "text-primary-color font-semibold" : ""
+            }`}
+          >
             <Link className="" href="/about-us">
               About
             </Link>
           </li>
-          <li className="text-lg cursor-pointer hover:text-primary-color">
+          <li
+            className={`text-lg cursor-pointer hover:text-primary-color ${
+              pathname === "/educators-dialogue"
+                ? "text-primary-color font-semibold"
+                : ""
+            }`}
+          >
             <Link className="" href="/educators-dialogue">
               Educators Dialogue
             </Link>
@@ -55,7 +69,13 @@ const Navbar = () => {
               Shop
             </Link>
           </li>
-          <li className="text-lg cursor-pointer hover:text-primary-color">
+          <li
+            className={`text-lg cursor-pointer hover:text-primary-color ${
+              pathname === "/contact-us"
+                ? "text-primary-color font-semibold"
+                : ""
+            }`}
+          >
             <Link className="" href="/contact-us">
               Contact
             </Link>
