@@ -28,7 +28,7 @@ export default function About() {
             {aboutus.map((about: aboutusType) => (
               <div
                 key={about.serialNum}
-                className={`w-80 px-5 py-7 md:py-10 md:px-10 space-y-3.5 ${
+                className={` px-5 py-7 md:py-10 md:px-10 space-y-3.5 ${
                   about.serialNum === "02" ? "bg-white" : ""
                 } ${about.serialNum === "03" ? "md:bg-white" : ""}`}
               >

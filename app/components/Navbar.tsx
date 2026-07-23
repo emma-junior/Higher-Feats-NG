@@ -14,10 +14,10 @@ const Navbar = () => {
   return (
     <header
       className={`navbar fixed top-0 left-0 w-full ${
-        showDropdown ? "h-[50%] md:h-[35%]" : "h-16"
+        showDropdown ? "h-[70%] md:h-[50%]" : "h-16"
       } ${
-        showDropdown ? "" : "flex"
-      } justify-center items-center text-center bg-[#ecf0f1] z-9999 transition-all duration-300 ease-in-out`}
+        showDropdown ? "flex flex-col justify-start" : "flex justify-center"
+      } items-center text-center bg-[#ecf0f1] z-9999 transition-all duration-300 ease-in-out`}
     >
       <div className="flex justify-between items-center w-[85%]">
         <div className="w-28 md:w-32 h-auto">
