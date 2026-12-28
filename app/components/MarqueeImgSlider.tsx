@@ -1,67 +1,92 @@
 "use client";
 
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
-interface marqueeImagesProps {
+interface MarqueeImagesProps {
   eventImages: string[];
 }
 
-const MarqueeImgSlider = ({ eventImages }: marqueeImagesProps) => {
-  console.log(eventImages, "event image");
-  useGSAP(() => {
-    // Get container safely
-    const container = document.querySelector<HTMLElement>(".marquee-inner");
-    if (!container) return; // prevent null errors
+const MarqueeImgSlider = ({ eventImages }: MarqueeImagesProps) => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-    // Clone safely
-    const clones = container.cloneNode(true) as HTMLElement;
-    container.appendChild(clones);
+  useGSAP(
+    () => {
+      const container = containerRef.current;
+      const wrapper = wrapperRef.current;
 
-    let scrollAmount = 0;
-    let isPaused = false;
+      if (!container || !wrapper || !eventImages.length) return;
 
-    function marqueeScroll() {
-      if (!container) return; // prevent null errors
+      // Clone the images for an infinite marquee
+      const clones = container.cloneNode(true) as HTMLElement;
+      container.appendChild(clones);
 
-      if (!isPaused) {
-        scrollAmount += 1; // speed
-        container.style.transform = `translateX(-${scrollAmount}px)`;
+      let scrollAmount = 0;
+      let isPaused = false;
+      let animationFrameId: number;
 
-        // Reset when half width is scrolled
-        if (scrollAmount >= container.scrollWidth / 2) {
-          scrollAmount = 0;
+      const marqueeScroll = () => {
+        if (!isPaused) {
+          scrollAmount += 1;
+
+          container.style.transform = `translateX(-${scrollAmount}px)`;
+
+          // Reset after the original content has scrolled away
+          if (scrollAmount >= container.scrollWidth / 2) {
+            scrollAmount = 0;
+          }
         }
-      }
-      requestAnimationFrame(marqueeScroll);
-    }
 
-    marqueeScroll();
+        animationFrameId = requestAnimationFrame(marqueeScroll);
+      };
 
-    // Wrapper for hover pause
-    const wrapper = document.querySelector<HTMLElement>(".marquee-wrapper");
-    if (!wrapper) return;
+      const handleMouseEnter = () => {
+        isPaused = true;
+      };
 
-    wrapper.addEventListener("mouseenter", () => {
-      isPaused = true;
-    });
+      const handleMouseLeave = () => {
+        isPaused = false;
+      };
 
-    wrapper.addEventListener("mouseleave", () => {
-      isPaused = false;
-    });
-  });
+      wrapper.addEventListener("mouseenter", handleMouseEnter);
+      wrapper.addEventListener("mouseleave", handleMouseLeave);
+
+      marqueeScroll();
+
+      // Cleanup
+      return () => {
+        cancelAnimationFrame(animationFrameId);
+
+        wrapper.removeEventListener("mouseenter", handleMouseEnter);
+        wrapper.removeEventListener("mouseleave", handleMouseLeave);
+
+        clones.remove();
+        container.style.transform = "";
+      };
+    },
+    { scope: wrapperRef, dependencies: [eventImages] },
+  );
+
   return (
-    <div className="marquee-wrapper">
-      <div className="marquee-inner">
+    <div ref={wrapperRef} className="marquee-wrapper overflow-hidden">
+      <div ref={containerRef} className="marquee-inner flex w-max">
         {eventImages.map((pic, index) => (
           <div
-            key={pic}
-            className={`ratio ratio-1x1 w-[320px] md:w-[450px] ${
+            key={`${pic}-${index}`}
+            className={`ratio ratio-1x1 w-[320px] md:w-[450px] shrink-0 ${
               index % 2 === 0
                 ? "h-[350px] md:h-[400px]"
                 : "h-[420px] md:h-[470px]"
-            } `}
+            }`}
           >
-            <img className="w-full h-full" src={pic} alt="event-image" />
+            <img
+              className="w-full h-full object-cover"
+              src={pic}
+              alt={`Event image ${index + 1}`}
+              loading={index < 3 ? "eager" : "lazy"}
+              decoding="async"
+            />
           </div>
         ))}
       </div>
